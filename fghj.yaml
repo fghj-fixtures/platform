@@ -1,0 +1,15 @@
+version: "1.0"
+workspace_name: "fghj-fixtures"
+
+flows:
+  checkout-flow:
+    description: "Fixture flow exercising a diamond dependency: cart-service and payment-service both transitively depend on auth-service, pinned to different branches (main directly, develop via notification-service), to stress-test fghj's dependency resolver."
+    dependencies:
+      - kind: "service"
+        repo: "git@github.com:fghj-fixtures/cart-service.git"
+        default_branch: "main"
+        local_path: "./services/cart-service"
+      - kind: "service"
+        repo: "git@github.com:fghj-fixtures/payment-service.git"
+        default_branch: "main"
+        local_path: "./services/payment-service"
